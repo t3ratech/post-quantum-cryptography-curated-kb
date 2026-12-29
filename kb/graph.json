@@ -301,6 +301,174 @@
       "relation": "implements",
       "entry_id": "frodokem-classic-mceliece",
       "as_of": "2026-12-06"
+    },
+    {
+      "source": "anssi-pqc",
+      "target": "nist-fips-203-ml-kem",
+      "relation": "references",
+      "entry_id": "anssi-pqc",
+      "as_of": "2026-12-06"
+    },
+    {
+      "source": "anssi-pqc",
+      "target": "nist-ir-8547-transition",
+      "relation": "references",
+      "entry_id": "anssi-pqc",
+      "as_of": "2026-12-06"
+    },
+    {
+      "source": "cert-in-advisories",
+      "target": "nist-fips-203-ml-kem",
+      "relation": "references",
+      "entry_id": "cert-in-advisories",
+      "as_of": "2026-12-06"
+    },
+    {
+      "source": "cert-in-advisories",
+      "target": "nist-ir-8547-transition",
+      "relation": "references",
+      "entry_id": "cert-in-advisories",
+      "as_of": "2026-12-06"
+    },
+    {
+      "source": "rbi-payment-systems-miscellaneous-directions-2026",
+      "target": "nist-fips-203-ml-kem",
+      "relation": "references",
+      "entry_id": "rbi-payment-systems-miscellaneous-directions-2026",
+      "as_of": "2026-12-06"
+    },
+    {
+      "source": "rbi-payment-systems-miscellaneous-directions-2026",
+      "target": "nist-ir-8547-transition",
+      "relation": "references",
+      "entry_id": "rbi-payment-systems-miscellaneous-directions-2026",
+      "as_of": "2026-12-06"
+    },
+    {
+      "source": "rbi-digital-payments-customer-protection-directions-2026",
+      "target": "nist-fips-203-ml-kem",
+      "relation": "references",
+      "entry_id": "rbi-digital-payments-customer-protection-directions-2026",
+      "as_of": "2026-12-06"
+    },
+    {
+      "source": "rbi-digital-payments-customer-protection-directions-2026",
+      "target": "nist-ir-8547-transition",
+      "relation": "references",
+      "entry_id": "rbi-digital-payments-customer-protection-directions-2026",
+      "as_of": "2026-12-06"
+    },
+    {
+      "source": "rbi-payment-systems-operational-governance-directions-2026",
+      "target": "nist-fips-203-ml-kem",
+      "relation": "references",
+      "entry_id": "rbi-payment-systems-operational-governance-directions-2026",
+      "as_of": "2026-12-06"
+    },
+    {
+      "source": "rbi-payment-systems-operational-governance-directions-2026",
+      "target": "nist-ir-8547-transition",
+      "relation": "references",
+      "entry_id": "rbi-payment-systems-operational-governance-directions-2026",
+      "as_of": "2026-12-06"
+    },
+    {
+      "source": "rbi-asset-reconstruction-companies-second-amendment-directions-2026",
+      "target": "nist-fips-203-ml-kem",
+      "relation": "references",
+      "entry_id": "rbi-asset-reconstruction-companies-second-amendment-directions-2026",
+      "as_of": "2026-12-06"
+    },
+    {
+      "source": "rbi-asset-reconstruction-companies-second-amendment-directions-2026",
+      "target": "nist-ir-8547-transition",
+      "relation": "references",
+      "entry_id": "rbi-asset-reconstruction-companies-second-amendment-directions-2026",
+      "as_of": "2026-12-06"
+    },
+    {
+      "source": "rbi-credit-information-companies-amendment-directions-2026",
+      "target": "nist-fips-203-ml-kem",
+      "relation": "references",
+      "entry_id": "rbi-credit-information-companies-amendment-directions-2026",
+      "as_of": "2026-12-06"
+    },
+    {
+      "source": "rbi-credit-information-companies-amendment-directions-2026",
+      "target": "nist-ir-8547-transition",
+      "relation": "references",
+      "entry_id": "rbi-credit-information-companies-amendment-directions-2026",
+      "as_of": "2026-12-06"
+    },
+    {
+      "source": "rbi-nbfc-governance-second-amendment-directions-2026",
+      "target": "nist-fips-203-ml-kem",
+      "relation": "references",
+      "entry_id": "rbi-nbfc-governance-second-amendment-directions-2026",
+      "as_of": "2026-12-06"
+    },
+    {
+      "source": "rbi-nbfc-governance-second-amendment-directions-2026",
+      "target": "nist-ir-8547-transition",
+      "relation": "references",
+      "entry_id": "rbi-nbfc-governance-second-amendment-directions-2026",
+      "as_of": "2026-12-06"
+    },
+    {
+      "source": "rbi-rural-co-op-banks-governance-second-amendment-directions-2026",
+      "target": "nist-fips-203-ml-kem",
+      "relation": "references",
+      "entry_id": "rbi-rural-co-op-banks-governance-second-amendment-directions-2026",
+      "as_of": "2026-12-06"
+    },
+    {
+      "source": "rbi-rural-co-op-banks-governance-second-amendment-directions-2026",
+      "target": "nist-ir-8547-transition",
+      "relation": "references",
+      "entry_id": "rbi-rural-co-op-banks-governance-second-amendment-directions-2026",
+      "as_of": "2026-12-06"
+    },
+    {
+      "source": "rbi-urban-co-op-banks-governance-second-amendment-directions-2026",
+      "target": "nist-fips-203-ml-kem",
+      "relation": "references",
+      "entry_id": "rbi-urban-co-op-banks-governance-second-amendment-directions-2026",
+      "as_of": "2026-12-06"
+    },
+    {
+      "source": "rbi-urban-co-op-banks-governance-second-amendment-directions-2026",
+      "target": "nist-ir-8547-transition",
+      "relation": "references",
+      "entry_id": "rbi-urban-co-op-banks-governance-second-amendment-directions-2026",
+      "as_of": "2026-12-06"
+    },
+    {
+      "source": "rbi-all-india-financial-institutions-miscellaneous-amendment-directions-2026",
+      "target": "nist-fips-203-ml-kem",
+      "relation": "references",
+      "entry_id": "rbi-all-india-financial-institutions-miscellaneous-amendment-directions-2026",
+      "as_of": "2026-12-06"
+    },
+    {
+      "source": "rbi-all-india-financial-institutions-miscellaneous-amendment-directions-2026",
+      "target": "nist-ir-8547-transition",
+      "relation": "references",
+      "entry_id": "rbi-all-india-financial-institutions-miscellaneous-amendment-directions-2026",
+      "as_of": "2026-12-06"
+    },
+    {
+      "source": "rbi-regional-rural-banks-governance-amendment-directions-2026",
+      "target": "nist-fips-203-ml-kem",
+      "relation": "references",
+      "entry_id": "rbi-regional-rural-banks-governance-amendment-directions-2026",
+      "as_of": "2026-12-06"
+    },
+    {
+      "source": "rbi-regional-rural-banks-governance-amendment-directions-2026",
+      "target": "nist-ir-8547-transition",
+      "relation": "references",
+      "entry_id": "rbi-regional-rural-banks-governance-amendment-directions-2026",
+      "as_of": "2026-12-06"
     }
   ]
 }

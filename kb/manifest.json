@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "as_of": "2026-12-06T11:50:57Z",
-  "root_sha256": "c68de226490f2ff2e23c082d7442d3f32f0f0c5a3fc5be4bda2dadfde0fcf35b",
-  "file_count": 27,
+  "as_of": "2026-12-29T21:37:52Z",
+  "root_sha256": "608094bba21e273964936f48437ade64bd6ae0dcd82e22c7cb51a5609e35bc52",
+  "file_count": 39,
   "files": [
     {
       "path": "config/cbom_rules.yaml",
@@ -21,8 +21,8 @@
     },
     {
       "path": "kb/claims.jsonl",
-      "sha256": "00454fc6db366985afdb074e724d3027be0dc010fcaa1417ba31cefc9e98f533",
-      "size_bytes": 38339
+      "sha256": "47283146c326ebd21e635c8fa33ab2ccab319d076b3814bc605bfaa3c943d662",
+      "size_bytes": 47610
     },
     {
       "path": "kb/entries/algorithms/frodokem-classic-mceliece.md",
@@ -45,9 +45,64 @@
       "size_bytes": 1926
     },
     {
+      "path": "kb/entries/compliance/cert-in-advisories.md",
+      "sha256": "e79e459ad12ac6cc467167788541b33d4b60d4d55998529b1c98f9b008f7a375",
+      "size_bytes": 1663
+    },
+    {
+      "path": "kb/entries/compliance/rbi-all-india-financial-institutions-miscellaneous-amendment-directions-2026.md",
+      "sha256": "7b6d8494c40b369c212b2959ecd45bd9cd9b84eb9a330025a540f4a909e7f53c",
+      "size_bytes": 1715
+    },
+    {
+      "path": "kb/entries/compliance/rbi-asset-reconstruction-companies-second-amendment-directions-2026.md",
+      "sha256": "ca264c51e958a9f00e499d7f7c5d481369b482689dc005bdff2a765267bf9d0c",
+      "size_bytes": 1732
+    },
+    {
       "path": "kb/entries/compliance/rbi-cert-in-pqc-readiness.md",
       "sha256": "ec49ba2fe8b69fa3ab0cf8a0b4962eda618cde6fec9989071bcc9db2153c2461",
       "size_bytes": 1654
+    },
+    {
+      "path": "kb/entries/compliance/rbi-credit-information-companies-amendment-directions-2026.md",
+      "sha256": "ee2571fa1d654c6a34f2cc510eac3cfc3fd0f578c269daae000019064ee960da",
+      "size_bytes": 1637
+    },
+    {
+      "path": "kb/entries/compliance/rbi-digital-payments-customer-protection-directions-2026.md",
+      "sha256": "591e307ac135ac670efad6bfb3a1c7b26baf2a242abe0c379e86043bef25dddc",
+      "size_bytes": 1669
+    },
+    {
+      "path": "kb/entries/compliance/rbi-nbfc-governance-second-amendment-directions-2026.md",
+      "sha256": "1c497bf58116824954797947d5c406e3060d5c99db8a1afe4a1830d580dcd01c",
+      "size_bytes": 1711
+    },
+    {
+      "path": "kb/entries/compliance/rbi-payment-systems-miscellaneous-directions-2026.md",
+      "sha256": "4cc4d6ee7b7a88605ca9c90421631bfceaa140f263cbcd799d0926338c88c4f0",
+      "size_bytes": 1622
+    },
+    {
+      "path": "kb/entries/compliance/rbi-payment-systems-operational-governance-directions-2026.md",
+      "sha256": "70567db71234d41f74fca74818c96e8193b226ef33518c2ce25358d30d28414a",
+      "size_bytes": 1678
+    },
+    {
+      "path": "kb/entries/compliance/rbi-regional-rural-banks-governance-amendment-directions-2026.md",
+      "sha256": "5cedef0528d5f857a980b8109e3dfbbc9f295cd0678368d034f609aff91d3a30",
+      "size_bytes": 1636
+    },
+    {
+      "path": "kb/entries/compliance/rbi-rural-co-op-banks-governance-second-amendment-directions-2026.md",
+      "sha256": "692dd3c147f6ce51f70a4d5cd3eca2ef9b75ca5ab22a9912321c20016c24dd4f",
+      "size_bytes": 1686
+    },
+    {
+      "path": "kb/entries/compliance/rbi-urban-co-op-banks-governance-second-amendment-directions-2026.md",
+      "sha256": "0a8fdf2d10f905b974672c597ead14c4c29c0e0b878432b01126bf1d9318bf62",
+      "size_bytes": 1686
     },
     {
       "path": "kb/entries/implementations/boringssl-aws-lc-pqc.md",
@@ -68,6 +123,11 @@
       "path": "kb/entries/implementations/oqs-liboqs-provider.md",
       "sha256": "b6f518e8d3106bc832dc8459abfa3b13eba13d2c7f540743a847bf0003ad7144",
       "size_bytes": 2254
+    },
+    {
+      "path": "kb/entries/migration/anssi-pqc.md",
+      "sha256": "d04981ceab78941fb3772767ccf6a55ef240a23773627377674e45647bd83fb9",
+      "size_bytes": 1829
     },
     {
       "path": "kb/entries/migration/nist-nccoe-pqc-migration-playbook.md",
@@ -116,8 +176,8 @@
     },
     {
       "path": "kb/entries/standards/nsa-cnsa-2-0.md",
-      "sha256": "33af53f613781b7a4dd07fb3c34bb77baf43a95d3e46eac6c315de345a56580e",
-      "size_bytes": 1964
+      "sha256": "e7706b647e58fa7ec1ccb9b0400958158b64a404ed15ebdca1466b6f076c2d4c",
+      "size_bytes": 2117
     },
     {
       "path": "kb/entries/vulnerabilities/kyberslash-timing-side-channel.md",
@@ -131,8 +191,8 @@
     },
     {
       "path": "kb/graph.json",
-      "sha256": "c1cafcb93f810d398cb06c5fb0c0b8c9a068c598b310b412f8124eebbc6c8078",
-      "size_bytes": 8658
+      "sha256": "d8214c9e2d36ff4f27f208dd62d961910a7f1011ebd566e77f1aa62ce3b10475",
+      "size_bytes": 14950
     },
     {
       "path": "sources/registry.yaml",

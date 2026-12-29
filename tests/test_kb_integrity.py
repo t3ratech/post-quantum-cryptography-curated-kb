@@ -147,3 +147,113 @@ def test_seed_entries_claims_graph_and_state_integrity() -> None:
     )
     state = RalphState.model_validate(ralph_raw)
     assert state.schema_version == "1.0"
+
+
+def test_issue_33_pqc_curation_items_present() -> None:
+    """Issue #33 requires curating exactly 13 PQC watch items.
+
+    Each item must appear as an AtomicClaim in kb/claims.jsonl whose source_url
+    matches the issue's watch URL, and each corresponding entry markdown must
+    carry the issue's source ID marker (e.g. rbi-circulars:9cbeb1ae8dd7).
+    Fails closed without the change.
+    """
+    import json
+
+    claims_path = REPO_ROOT / "kb" / "claims.jsonl"
+    claims = [
+        json.loads(line)
+        for line in claims_path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    claim_urls = {c.get("source_url", "") for c in claims}
+
+    expected: dict[str, str] = {
+        # entry_id -> source_url from issue #33 watch
+        "nsa-cnsa-2-0": "https://www.nsa.gov/Cybersecurity/Post-Quantum-Cybersecurity-Resources/",
+        "anssi-pqc": "https://messervices.cyber.gouv.fr/guides/en-follow-position-paper-post-quantum-cryptography",
+        "cert-in-advisories": "https://www.cert-in.org.in/",
+        "rbi-payment-systems-miscellaneous-directions-2026": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13808&Mode=0",
+        "rbi-digital-payments-customer-protection-directions-2026": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13807&Mode=0",
+        "rbi-payment-systems-operational-governance-directions-2026": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13806&Mode=0",
+        "rbi-asset-reconstruction-companies-second-amendment-directions-2026": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13805&Mode=0",
+        "rbi-credit-information-companies-amendment-directions-2026": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13804&Mode=0",
+        "rbi-nbfc-governance-second-amendment-directions-2026": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13803&Mode=0",
+        "rbi-rural-co-op-banks-governance-second-amendment-directions-2026": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13802&Mode=0",
+        "rbi-urban-co-op-banks-governance-second-amendment-directions-2026": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13801&Mode=0",
+        "rbi-all-india-financial-institutions-miscellaneous-amendment-directions-2026": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13800&Mode=0",
+        "rbi-regional-rural-banks-governance-amendment-directions-2026": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13799&Mode=0",
+    }
+    expected_ids: dict[str, str] = {
+        "nsa-cnsa-2-0": "nsa-cnsa-2-0:a8195ffed2c6",
+        "anssi-pqc": "anssi-pqc:65411ad69a86",
+        "cert-in-advisories": "cert-in-advisories:056383dd1ceb",
+        "rbi-payment-systems-miscellaneous-directions-2026": (
+            "rbi-circulars:9cbeb1ae8dd7"
+        ),
+        "rbi-digital-payments-customer-protection-directions-2026": (
+            "rbi-circulars:e4b49f8aa02b"
+        ),
+        "rbi-payment-systems-operational-governance-directions-2026": (
+            "rbi-circulars:2efa1f9d30bf"
+        ),
+        "rbi-asset-reconstruction-companies-second-amendment-directions-2026": (
+            "rbi-circulars:bbf3bdef0aee"
+        ),
+        "rbi-credit-information-companies-amendment-directions-2026": (
+            "rbi-circulars:eecfd7da12c1"
+        ),
+        "rbi-nbfc-governance-second-amendment-directions-2026": (
+            "rbi-circulars:a4feab83470e"
+        ),
+        "rbi-rural-co-op-banks-governance-second-amendment-directions-2026": (
+            "rbi-circulars:0edfa759c135"
+        ),
+        "rbi-urban-co-op-banks-governance-second-amendment-directions-2026": (
+            "rbi-circulars:593272f5b9ad"
+        ),
+        "rbi-all-india-financial-institutions-miscellaneous-amendment-directions-2026": (
+            "rbi-circulars:9e04f8e39b91"
+        ),
+        "rbi-regional-rural-banks-governance-amendment-directions-2026": (
+            "rbi-circulars:e121b1f61327"
+        ),
+    }
+
+    missing_claims = [u for u in expected.values() if u not in claim_urls]
+    assert not missing_claims, f"Issue #33: missing claims for URLs: {missing_claims}"
+
+    for entry_id, expected_url in expected.items():
+        entry_file = REPO_ROOT / "kb" / "entries" / "compliance" / f"{entry_id}.md"
+        if not entry_file.exists():
+            entry_file = REPO_ROOT / "kb" / "entries" / "standards" / f"{entry_id}.md"
+        if not entry_file.exists():
+            entry_file = REPO_ROOT / "kb" / "entries" / "migration" / f"{entry_id}.md"
+        assert entry_file.exists(), f"Issue #33: missing entry {entry_id}"
+
+        raw = entry_file.read_text(encoding="utf-8")
+        assert expected_url in raw, (
+            f"Issue #33: entry {entry_id} missing watch URL {expected_url}"
+        )
+        assert expected_ids[entry_id] in raw, (
+            f"Issue #33: entry {entry_id} missing source ID {expected_ids[entry_id]}"
+        )
+
+        # At least one claim tied to this entry must use the expected watch URL.
+        watch_claims = [
+            c
+            for c in claims
+            if c.get("entry_id") == entry_id and c["source_url"] == expected_url
+        ]
+        assert watch_claims, (
+            f"Issue #33: entry {entry_id} has no claim for watch URL {expected_url}"
+        )
+
+        frontmatter = _split_frontmatter(raw)
+        assert frontmatter.get("id") == entry_id
+        sources = cast(list[object], frontmatter.get("sources", []))
+        assert isinstance(sources, list) and len(sources) >= 1
+        first_source = cast(dict[str, object], sources[0])
+        assert first_source.get("url") == expected_url
+        assert first_source.get("sha256") is None
+        assert first_source.get("r2_key") is None
+        assert first_source.get("snapshot_status") == "pending"
