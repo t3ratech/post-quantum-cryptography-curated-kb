@@ -301,6 +301,41 @@
       "relation": "implements",
       "entry_id": "frodokem-classic-mceliece",
       "as_of": "2026-12-06"
+    },
+    {
+      "source": "nsa-cnsa-2-0",
+      "target": "nist-fips-203-ml-kem",
+      "relation": "references",
+      "entry_id": "nsa-cnsa-2-0",
+      "as_of": "2026-12-06"
+    },
+    {
+      "source": "nsa-cnsa-2-0",
+      "target": "nist-fips-204-ml-dsa",
+      "relation": "references",
+      "entry_id": "nsa-cnsa-2-0",
+      "as_of": "2026-12-06"
+    },
+    {
+      "source": "nsa-cnsa-2-0",
+      "target": "nsa-cnsa-1-0",
+      "relation": "supersedes",
+      "entry_id": "nsa-cnsa-2-0",
+      "as_of": "2026-12-06"
+    },
+    {
+      "source": "anssi-pqc",
+      "target": "nist-fips-203-ml-kem",
+      "relation": "references",
+      "entry_id": "anssi-pqc",
+      "as_of": "2026-12-06"
+    },
+    {
+      "source": "anssi-pqc",
+      "target": "nist-ir-8547-transition",
+      "relation": "references",
+      "entry_id": "anssi-pqc",
+      "as_of": "2026-12-06"
     }
   ]
 }

@@ -49,4 +49,10 @@ The U.S. National Security Agency (NSA) Commercial National Security Algorithm S
 - **Software & Firmware Signing**: Transition initiated immediately; CNSA 2.0 preferred/exclusive targets ramp through 2025–2030.
 - **Networking & Web Browsers/Servers**: Support for CNSA 2.0 algorithms targeted by 2025–2026, with exclusive use by 2030–2033 depending on system class.
 - **Full NSS Transition**: Complete transition away from classical public-key algorithms (RSA, ECDH, ECDSA, DH) targeted by 2035.
-- **Snapshot Verification**: Primary PDF and HTML snapshots are queued (`snapshot_status: pending`) for Phase 2 R2 archival and verbatim quote verification.
+
+## Sources
+
+- **Primary source**: https://www.nsa.gov/Cybersecurity/Post-Quantum-Cybersecurity-Resources/
+- **Source ID**: `nsa-cnsa-2-0:a8195ffed2c6`
+
+> **Snapshot Verification**: Primary PDF and HTML snapshots are queued (`snapshot_status: pending`) for Phase 2 R2 archival and verbatim quote verification.
